@@ -35,38 +35,50 @@ export function stageShot(name, world) {
   s.wavePending = false;
 
   if (name === 'cover') {
-    // Mid-combat, wave 3: the ship firing, rocks closing in, stardust everywhere.
-    world.setBreakdown(1840, 500, 200, 46, 12, 3, 3);
+    // Late-run highlight: big score, maxed combo, the golden comet crossing
+    // upper-right as the second focal point, the ship mid-field harvesting.
+    // Numbers are coherent: 9000 + 500 + 600 = 10,100; 36 chained = x8.
+    world.setBreakdown(9000, 500, 600, 96, 36, 8, 3);
     s.waveTimer = 32;
-    s.ship.x = 640;
-    s.ship.y = 400;
-    s.ship.angle = -0.6;
+    s.ship.x = 600;
+    s.ship.y = 440;
+    s.ship.angle = -0.7;
     s.ship.thrust = true;
-    ringRocks(world, 7, 640, 380, 300, 3);
-    world.spawnRock(true, 220, 180, 20, 12);
-    world.spawnRock(false, 1060, 200, -18, 10);
-    scatterDust(world, 26, 640, 380, 340, false);
-    world.spawnDustAt(760, 300, 4, true);
+    world.spawnCometAt(980, 200, -120);
+    ringRocks(world, 12, 640, 440, 300, 3);
+    world.spawnRock(true, 180, 180, 20, 12);
+    world.spawnRock(false, 1120, 480, -18, 10);
+    scatterDust(world, 26, 640, 420, 340, false);
+    world.spawnDustAt(900, 260, 4, true);
+    world.spawnDustAt(720, 350, 3, true);
     world.burstAt(820, 300, '#c9b8ff', 18, 240);
     world.burstAt(430, 520, '#ff7ad9', 12, 200);
     for (let i = 0; i < 3; i++) {
-      s.bolts.push({ x: 700 + i * 26, y: 380 - i * 14, vx: 560, vy: -260, life: 0.7 });
+      s.bolts.push({ x: 660 + i * 30, y: 400 - i * 24, vx: 560, vy: -260, life: 0.7 });
     }
     s.mode = 'play';
     return { screen: 'play', best: BEST_SHOT };
   }
 
   if (name === 'comet') {
-    // The golden comet crossing a rich stardust field, combo maxed at x8.
-    world.setBreakdown(3120, 500, 100, 74, 36, 2, 3);
+    // The kill frame, exactly as real play produces it: the comet is gone,
+    // its gold burst is still expanding, COMET +500 is on screen, gold dust
+    // spills out, and the ship is still firing into the burst.
+    // Numbers are coherent: 7600 + 500 + 600 = 8,700; 36 chained = x8.
+    world.setBreakdown(7600, 500, 600, 88, 36, 6, 3);
     s.waveTimer = 28;
-    s.ship.x = 300;
-    s.ship.y = 560;
-    s.ship.angle = -0.9;
+    s.ship.x = 470;
+    s.ship.y = 520;
+    s.ship.angle = -0.65;
     s.ship.thrust = true;
-    world.spawnCometAt(700, 250, 300);
-    scatterDust(world, 30, 700, 300, 380, true);
-    ringRocks(world, 4, 640, 360, 380, 2);
+    world.burstAt(760, 300, '#ffcf3d', 40, 340);
+    s.texts.push({ x: 760, y: 238, text: 'COMET +500', life: 1.2, color: '#ffcf3d' });
+    world.spawnDustAt(760, 300, 8, true);
+    for (let i = 0; i < 2; i++) {
+      s.bolts.push({ x: 600 + i * 34, y: 420 - i * 26, vx: 528, vy: -396, life: 0.7 });
+    }
+    ringRocks(world, 5, 640, 360, 360, 2);
+    scatterDust(world, 14, 640, 360, 320, false);
     s.mode = 'play';
     return { screen: 'play', best: BEST_SHOT };
   }
